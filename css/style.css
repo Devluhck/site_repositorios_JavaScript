@@ -1,0 +1,449 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #2c3e50;
+    min-height: 100vh;
+    color: white;
+}
+
+/* Esconder o checkbox */
+.menu-toggle-checkbox {
+    display: none;
+}
+
+/* Header */
+.header {
+    background: #34495e;
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.logo span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.menu-toggle {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle:hover span {
+    background: #3498db;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -350px;
+    width: 350px;
+    height: 100vh;
+    background: #2c3e50;
+    transition: left 0.3s ease;
+    z-index: 1001;
+    padding: 2rem 0;
+}
+
+.menu-toggle-checkbox:checked~.sidebar {
+    left: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    margin-bottom: 2rem;
+}
+
+.sidebar-header h3 {
+    color: #ecf0f1;
+    font-size: 1.2rem;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 2rem;
+    color: white;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    color: #e74c3c;
+}
+
+.menu-items {
+    list-style: none;
+}
+
+.menu-items li {
+    margin-bottom: 0.5rem;
+}
+
+.menu-items a {
+    display: block;
+    padding: 1rem 2rem;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.menu-items a:hover {
+    background: rgba(52, 152, 219, 0.2);
+    border-left-color: #3498db;
+    transform: translateX(10px);
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.menu-toggle-checkbox:checked~.overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Main Content */
+.main-content {
+    margin-top: 100px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content-header h1 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 1.5rem;
+    color: #ecf0f1;
+    background: #4776b0;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.proposal-section {
+    background: #4776b0;
+    border-radius: 15px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.proposal-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.proposal-content {
+    background: #6c8ebf;
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.proposal-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: white;
+    text-align: justify;
+}
+
+/* Content Pages Styles */
+.content-page {
+    margin-top: 100px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #ecf0f1;
+    background: #4776b0;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.content-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+    background: #4776b0;
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.content-left {
+    background: #34495e;
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.content-info {
+    margin-bottom: 2rem;
+}
+
+.content-info p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.code-examples {
+    margin-top: 2rem;
+}
+
+.code-examples h3 {
+    color: #4776b0;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.code-display {
+    background: #2c3e50;
+    border-radius: 8px;
+    padding: 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #ecf0f1;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        left: -100%;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .proposal-section {
+        padding: 2rem;
+    }
+
+    .proposal-section h2 {
+        font-size: 2rem;
+    }
+}
+
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: #2c3e50;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #34495e;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+        
+        .description {
+            background: #2c3e50;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .code-container {
+            background: #1e272e;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            background: #1e272e;
+            color: #ecf0f1;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .view-btn:hover {
+            background: linear-gradient(to right, #2980b9, #21618c);
+            transform: translateY(-2px);
+        }
+        
+        .run-btn {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .run-btn:hover {
+            background: linear-gradient(to right, #27ae60, #219653);
+            transform: translateY(-2px);
+        }
+        
+        .code-display {
+            display: none;
+            background: #2c3e50;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .code-display pre {
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        
+        .execution-result {
+            display: none;
+            margin-top: 20px;
+            border: 2px solid #7f8c8d;
+            border-radius: 5px;
+            min-height: 200px;
+            background: white;
+            color: #2c3e50;
+            padding: 15px;
+        }
+        
+        .execution-result h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+ .botao-voltar {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 10px 20px;
+  background-color: #4CAF50; /* verde */
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.botao-voltar:hover {
+  background-color: #45a049;
+}
+
+        

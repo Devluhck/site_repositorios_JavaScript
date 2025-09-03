@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../css/style.css" rel="stylesheet" />
+    <link href="../css/custom_style.css" rel="stylesheet" />
+    <title>For</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Estrutura For</h1>
+        <div class="description">
+            <p>O laço FOR é usado para repetir um bloco de código um número específico de vezes.</p>
+        </div>
+        <div class="code-container">
+          <div class="description">
+            <p>EXEMPLO: Conte regressivamente de 10 a 1 com um loop!
+
+              Clique em "Enviar" para ver o programa fazer uma contagem regressiva de 10 até 1. Ele irá exibir no console uma mensagem para cada número, mostrando em qual passagem do loop ele está e qual é o valor atual da contagem regressiva.</p>
+        </div>
+    <textarea id="codeInput_1" placeholder="Digite seu código HTML e JavaScript aqui...">
+     <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrutura Repetição para....faca()</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadinteiro {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadinteiro input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadinteiro button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Exemplo - Exibe números inteiros - estrutura "para...."(for())</h2>
+        <font face="arial">
+            <form name="frmnumint" action="#" method="get" onsubmit="return validaproc()">
+                <fieldset class="cadinteiro">
+                    <legend>Entrada de dados</legend>
+                    <br>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>
+    </section>
+
+    <script>
+        function validaproc() {
+            for(let i = 10; i > 0; i--) {
+                console.log("Passou a " + (11 - i) + "ª vez e o número é: " + i);
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>
+<script>
+document.write("Rodando exercício 1!");
+</script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+
+</body>
+</html>
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_1')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_1')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_1" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_1"></pre>
+    </div>
+    <div id="executionResult_codeInput_1" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_1"></div>
+    </div>
+</div>
+<div class="code-container">
+  <div class="description">
+    <p>ATIVIDADE 1: Gere a tabuada de qualquer número com um loop!
+
+      Digite um número no campo indicado e clique em "Enviar". O programa irá calcular e mostrar a tabuada completa (de 1 a 10) do número que você escolheu, utilizando uma estrutura de repetição for. </p>
+</div>
+    <textarea id="codeInput_2" placeholder="Digite seu código HTML e JavaScript aqui...">
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade1 - Estrutura "para"...(for)</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadtabuada {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadtabuada input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadtabuada button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Atividade1 - Tabuada - Estrutura "para...."(for())</h2>
+        <font face="arial">
+            <form name="frmtabuada" action="#" method="get" onsubmit="return validaproc()">
+                <fieldset class="cadtabuada">
+                    <legend>Entrada de dados</legend>
+                    <br>
+                    <label for="tabuada">Tabuada de:</label>
+                    <input type="text" name="txttabuada" id="tabuada">
+                    <br><br>
+                    <button type="reset">Limpar</button><button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>
+    </section>
+
+    <script>
+        function validaproc() {
+            if(document.frmtabuada.txttabuada.value=="") {
+                alert("Preencha o campo Número");
+                document.frmtabuada.txttabuada.focus();
+                return false;
+            } else {
+                let num = parseInt(document.getElementById('tabuada').value);
+                for(let i = 1; i <= 10; i++) {
+                    console.log(num + "x" + i + " = " + num * i);
+                }
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
+<script>
+document.write("Rodando exercício 2!");
+</script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+
+</body>
+</html>
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_2')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_2')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_2" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_2"></pre>
+    </div>
+    <div id="executionResult_codeInput_2" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_2"></div>
+    </div>
+</div>
+ 
+ 
+</body>
+</html>
+ 
+    <script>
+        function viewCode(id) {
+            const code = document.getElementById(id).value;
+            document.getElementById("codeContent_" + id).textContent = code;
+            document.getElementById("codeDisplay_" + id).style.display = 'block';
+            document.getElementById("executionResult_" + id).style.display = 'none';
+        }
+
+        function runCode(id) {
+            const code = document.getElementById(id).value;
+            document.getElementById("codeDisplay_" + id).style.display = 'none';
+            document.getElementById("executionResult_" + id).style.display = 'block';
+            const resultContent = document.getElementById("resultContent_" + id);
+            resultContent.innerHTML = '';
+            try {
+                const newWindow = window.open('', '_blank', 'width=800,height=600');
+                newWindow.document.open();
+                newWindow.document.write(code);
+                newWindow.document.close();
+                resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;">
+                        <strong>Código executado com sucesso!</strong></div>
+                        <p>O resultado foi aberto em uma nova janela.</p>`;
+            } catch (error) {
+                resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;">
+                        <strong>Erro ao executar o código:</strong></div>
+                        <pre style="color: #e74c3c;">${error.message}</pre>`;
+            }
+        }
+    </script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+<a href="../index.html" class="botao-voltar">⬅ Voltar para o Início</a>
+
+</body>
+</html>

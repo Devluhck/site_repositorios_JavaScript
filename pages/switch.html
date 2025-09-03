@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../css/style.css" rel="stylesheet" />
+    <link href="../css/custom_style.css" rel="stylesheet" />
+    <title>Estrutura switch-case</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Estrutura Switch Case</h1>
+        <div class="description">
+            <p>Em JavaScript, a estrutura switch-case é uma alternativa ao uso de múltiplos if-else para tomar decisões baseadas em diferentes valores de uma mesma expressão.</p>
+        </div>
+        <br>
+    
+        <div class="code-container">
+          <div class="description">
+            <p>ATIVIDADE 1: Descubra a faixa etária!
+
+                Digite um número inteiro (sua idade) e clique em "Enviar" para descobrir em qual categoria você se encaixa: Bebê, Criança, Adolescente ou Adulto.</p>
+        </div>
+    <textarea id="codeInput_1" placeholder="Digite seu código HTML e JavaScript aqui...">
+    <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Estrutura CASO JavaScript - Atividade 1</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadnumint {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadnumint input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadnumint button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Estrutura Caso (Switch() - Atividade 1)</h2>
+        <font face="arial">
+            <form name="frmnumint" action="#" method="get" onsubmit="return procFormulario()">
+                <fieldset class="cadnumint">
+                    <legend>Entrada de Dados</legend>
+                    <br>
+                    <label for="numint">Informe um número inteiro:</label>
+                    <input type="text" name="txtnumint" id="numint">
+                    <br><br>
+                    <button type="reset">Limpar</button>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>
+    </section>
+
+    <script>
+        function procFormulario() {
+            if (document.frmnumint.txtnumint.value == "") {
+                alert("Preencha o campo Número inteiro");
+                document.frmnumint.txtnumint.focus();
+                return false;
+            } else {
+                let numint = parseInt(document.getElementById('numint').value);
+                
+                switch(true) {
+                    case (numint >= 0 && numint <= 3):
+                        console.log("Bebê");
+                        alert("Bebê");
+                        return false;
+                    case (numint >= 4 && numint <= 10):
+                        console.log("Criança");
+                        alert("Criança");
+                        return false;
+                    case (numint >= 11 && numint <= 18):
+                        console.log("Adolescente");
+                        alert("Adolescente");
+                        return false;
+                    default:
+                        console.log("Adulto");
+                        alert("Adulto");
+                        return false;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+<script>
+document.write("Rodando exercício 1!");
+</script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+
+
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_1')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_1')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_1" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_1"></pre>
+    </div>
+    <div id="executionResult_codeInput_1" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_1"></div>
+    </div>
+</div>
+<div class="code-container">
+       <br>
+        <div class="description">
+          <p>ATIVIDADE 2: Faça cálculos e descubra se o resultado é Par ou Ímpar!
+
+            Digite dois números, escolha a operação (1 para +, 2 para -, 3 para *, 4 para /) e clique em "Enviar". O programa calculará o resultado e dirá se ele é Par ou Ímpar.</p>
+      </div>
+    <textarea id="codeInput_2" placeholder="Digite seu código HTML e JavaScript aqui...">
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Estrutura CASO JavaScript - Atividade 1</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadcalculo {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadcalculo input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadcalculo button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Estrutura Caso (Switch() - Atividade 2)</h2>
+        <font face="arial">
+            <form name="frmcalculo" action="#" method="get" onsubmit="return procFormulario()">
+                <fieldset class="cadcalculo">
+                    <legend>Entrada de Dados</legend>
+                    <br>
+                    <label for="num1">Informe o primeiro número:</label>
+                    <input type="text" name="txtnum1" id="num1">
+                    <br><br>
+                    <label for="num2">Informe o segundo número:</label>
+                    <input type="text" name="txtnum2" id="num2">
+                    <br><br>
+                    <label for="operacao">Informe a operação Desejada? (1 = +); (2 = -); (3 = *); (4 = /)</label>
+                    <input type="text" name="txtopera" id="operacao">
+                    <br><br>
+                    <button type="reset">Limpar</button><button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>                    
+    </section>
+
+    <script>
+        function procFormulario(){
+            if(document.frmcalculo.txtnum1.value==""){
+                alert("Preencha o campo primeiro número");
+                document.frmcalculo.txtnum1.focus();
+                return false;
+            }else if(document.frmcalculo.txtnum2.value==""){
+                alert("Preencha o campo segundo número");
+                document.frmcalculo.txtnum2.focus();
+                return false;
+            }else if(document.frmcalculo.txtopera.value==""){
+                alert("Preencha a operação que deseja?");
+                document.frmcalculo.txtopera.focus();
+                return false;    
+            }else{
+                let num1 = parseFloat(document.getElementById('num1').value);
+                let num2 = parseFloat(document.getElementById('num2').value);
+                let operacao = parseFloat(document.getElementById('operacao').value);
+                let resultado;
+                
+                switch(operacao){
+                    case 1:
+                        resultado = num1 + num2;
+                        alert("Soma = "+ resultado);
+                        break;
+                    case 2:
+                        resultado = num1 - num2;
+                        alert("Subtração = "+ resultado);
+                        break;
+                    case 3:
+                        resultado = num1 * num2;
+                        alert("Multiplicação = "+ resultado);
+                        break;
+                    case 4:
+                        if(num2 == 0){
+                            alert("Erro");
+                            break;
+                        }
+                        resultado = num1 / num2;
+                        alert("Divisão = "+ resultado);
+                        break;
+                    default:
+                        alert("Operação Invalida");
+                }
+
+                if(resultado !== undefined && !isNaN(resultado)) {
+                    if(resultado % 2 == 0){
+                        alert("Par");
+                    }else{
+                        alert("Impar");
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_2')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_2')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_2" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_2"></pre>
+    </div>
+    <div id="executionResult_codeInput_2" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_2"></div>
+    </div>
+</div>
+
+ 
+
+    <script>
+        function viewCode(id) {
+            const code = document.getElementById(id).value;
+            document.getElementById("codeContent_" + id).textContent = code;
+            document.getElementById("codeDisplay_" + id).style.display = 'block';
+            document.getElementById("executionResult_" + id).style.display = 'none';
+        }
+
+        function runCode(id) {
+            const code = document.getElementById(id).value;
+            document.getElementById("codeDisplay_" + id).style.display = 'none';
+            document.getElementById("executionResult_" + id).style.display = 'block';
+            const resultContent = document.getElementById("resultContent_" + id);
+            resultContent.innerHTML = '';
+            try {
+                const newWindow = window.open('', '_blank', 'width=800,height=600');
+                newWindow.document.open();
+                newWindow.document.write(code);
+                newWindow.document.close();
+                resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;">
+                        <strong>Código executado com sucesso!</strong></div>
+                        <p>O resultado foi aberto em uma nova janela.</p>`;
+            } catch (error) {
+                resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;">
+                        <strong>Erro ao executar o código:</strong></div>
+                        <pre style="color: #e74c3c;">${error.message}</pre>`;
+            }
+        }
+    </script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+ 
+<a href="../index.html" class="botao-voltar">⬅ Voltar para o Início</a>
+
+</body>
+</html>

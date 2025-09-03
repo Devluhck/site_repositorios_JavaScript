@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../css/style.css" rel="stylesheet" />
+    <link href="../css/custom_style.css" rel="stylesheet" />
+    <title>Arrays</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Estrutura Arrays</h1>
+        <div class="description">
+            <p>Arrays são usadas para armazenar múltiplos valores em uma única variável.</p>
+        </div>
+        <div class="code-container">
+          <div class="description">
+            <p>ATIVIDADE 1: Multiplique uma matriz 3x3 por um número!
+
+              Clique em "Enviar" e preencha os 9 valores da matriz (3 linhas e 3 colunas), um por um. Depois, digite um número para multiplicar toda a matriz. O programa irá calcular e mostrar a nova matriz resultante da multiplicação.</p>
+        </div>
+    <textarea id="codeInput_1" placeholder="Digite seu código HTML e JavaScript aqui...">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz 3x3</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadinteiro {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadinteiro input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadinteiro button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Atividade 1 - USO MATRIZ (3 X 3)</h2>
+        <font face="arial">
+            <form name="frmnumint" action="#" method="get" onsubmit="return validaproc()">
+                <fieldset class="cadinteiro">
+                    <legend>Entrada de dados</legend>
+                    <br>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>
+        
+        <div id="resultado"></div>
+    </section>
+
+    <script>
+        function validaproc() {
+            let matriz = [];
+            let linha = 3;
+            let coluna = 3;
+            let multiplica = 0;
+
+            for (let i = 0; i < linha; i++) {
+                matriz[i] = [];
+                for (let c = 0; c < coluna; c++) {
+                    matriz[i][c] = parseInt(prompt("Digite o valor da linha " + i + " e coluna " + c));
+                    console.log("Valor : " + matriz[i][c]);
+                }
+            }
+
+            multiplica = parseInt(prompt("Digite um número inteiro para multiplicar a matriz:"));
+            console.log("\nMultiplica vezes : " + multiplica);
+
+            // Limpa o resultado anterior
+            document.getElementById('resultado').innerHTML = "<h3>Matriz Resultante:</h3>";
+            
+            for (let i = 0; i < linha; i++) {
+                let linhaDiv = document.createElement('div');
+                for (let c = 0; c < coluna; c++) {
+                    matriz[i][c] = multiplica * matriz[i][c];
+                    linhaDiv.innerHTML += matriz[i][c] + "&nbsp;&nbsp;&nbsp;";
+                    console.log("Resultado da multiplicação : " + matriz[i][c]);
+                }
+                document.getElementById('resultado').appendChild(linhaDiv);
+            }
+
+            return false;
+        }
+    </script>
+</body>
+</html>
+<script>
+document.write("Rodando exercício 1!");
+</script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+
+</body>
+</html>
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_1')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_1')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_1" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_1"></pre>
+    </div>
+    <div id="executionResult_codeInput_1" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_1"></div>
+    </div>
+</div>
+<div class="code-container">
+  <div class="description">
+    <p>ATIVIDADE 2: Some os valores de uma linha da matriz 2x2!
+
+      Clique em "Enviar" e preencha os 4 valores da matriz (2 linhas e 2 colunas), um por um. Depois, escolha qual linha (0 ou 1) você deseja somar. O programa irá calcular e mostrar a soma dos valores da linha selecionada.</p>
+</div>
+    <textarea id="codeInput_2" placeholder="Digite seu código HTML e JavaScript aqui...">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz 2x2 - Soma de Linha</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadinteiro {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadinteiro input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadinteiro button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+
+        #matrizOutput, #resultado {
+            margin: 20px auto;
+            text-align: center;
+            font-family: monospace;
+            font-size: 18px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Atividade 2 - USO MATRIZ (2 X 2)</h2>
+        <font face="arial">
+            <form name="frmnumint" action="#" method="get" onsubmit="return validaproc()">
+                <fieldset class="cadinteiro">
+                    <legend>Entrada de dados</legend>
+                    <br>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>
+        
+        <div id="matrizOutput"></div>
+        <div id="resultado"></div>
+    </section>
+
+    <script>
+        function validaproc() {
+            let matriz = [];
+            let linha = 2;
+            let coluna = 2;
+            let soma = 0;
+            let linhas = 0;
+
+            // Limpar resultados anteriores
+            document.getElementById('matrizOutput').innerHTML = "";
+            document.getElementById('resultado').innerHTML = "";
+
+            for (let i = 0; i < linha; i++) {
+                matriz[i] = [];
+                for (let c = 0; c < coluna; c++) {
+                    matriz[i][c] = parseInt(prompt("Digite o valor da linha " + i + " e coluna " + c));
+                    console.log("Valor : " + matriz[i][c]);
+                }
+            }
+
+            // Exibir matriz
+            let matrizDiv = document.createElement('div');
+            matrizDiv.innerHTML = "<h3>Matriz:</h3>";
+            for (let i = 0; i < linha; i++) {
+                let linhaDiv = document.createElement('div');
+                for (let c = 0; c < coluna; c++) {
+                    linhaDiv.innerHTML += matriz[i][c] + "&nbsp;&nbsp;&nbsp;";
+                }
+                matrizDiv.appendChild(linhaDiv);
+            }
+            document.getElementById('matrizOutput').appendChild(matrizDiv);
+
+            linhas = parseInt(prompt("Digite o número da linha (0 ou 1) que deseja somar:"));
+
+            for (let c = 0; c < coluna; c++) {
+                soma += matriz[linhas][c];
+            }
+
+            let resultadoDiv = document.createElement('div');
+            resultadoDiv.innerHTML = "Soma da linha " + linhas + ": " + soma;
+            document.getElementById('resultado').appendChild(resultadoDiv);
+            
+            console.log("Soma da linha : " + linhas + " : " + soma);
+
+            return false;
+        }
+    </script>
+</body>
+</html>
+<script>
+document.write("Rodando exercício 2!");
+</script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+
+</body>
+</html>
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_2')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_2')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_2" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_2"></pre>
+    </div>
+    <div id="executionResult_codeInput_2" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_2"></div>
+    </div>
+</div>
+<div class="code-container">
+  <div class="description">
+    <p>ATIVIDADE 3: Veja uma matriz 2x2 gerada automaticamente!
+
+      Clique em "Enviar" para gerar uma matriz 2x2 onde cada célula contém a soma de seus índices (linha + coluna). O programa irá mostrar a matriz resultante na página e no console.</p>
+</div>
+    <textarea id="codeInput_3" placeholder="Digite seu código HTML e JavaScript aqui...">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz 2x2 - Soma de Índices</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadinteiro {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadinteiro input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadinteiro button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+        
+        #resultado {
+            margin: 20px auto;
+            text-align: center;
+            font-family: monospace;
+            font-size: 18px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Exemplo - Uso Matriz (2 X 2)</h2>
+        <font face="arial">
+            <form name="frmnumint" action="#" method="get" onsubmit="return validaproc()">
+                <fieldset class="cadinteiro">
+                    <legend>Entrada de dados</legend>
+                    <br>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>
+        
+        <div id="resultado"></div>
+    </section>
+
+    <script>
+        function validaproc() {
+            // Limpar resultado anterior
+            document.getElementById('resultado').innerHTML = "";
+            
+            // Criar uma matriz 2x2
+            let matriz = [];
+
+            // Preencher a matriz com a soma dos índices
+            for (let i = 0; i < 2; i++) {
+                matriz[i] = []; 
+                for (let j = 0; j < 2; j++) {
+                    matriz[i][j] = i + j; 
+                }
+            }
+
+            // Exibir no console
+            console.log("Matriz 2x2:");
+            for (let i = 0; i < 2; i++) {
+                console.log(matriz[i]);
+            }
+            
+            // Exibir na página
+            let resultadoDiv = document.createElement('div');
+            resultadoDiv.innerHTML = "<h3>Matriz 2x2 (soma dos índices):</h3>";
+            
+            for (let i = 0; i < 2; i++) {
+                let linhaDiv = document.createElement('div');
+                for (let j = 0; j < 2; j++) {
+                    linhaDiv.innerHTML += matriz[i][j] + "&nbsp;&nbsp;";
+                }
+                resultadoDiv.appendChild(linhaDiv);
+            }
+            
+            document.getElementById('resultado').appendChild(resultadoDiv);
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
+<script>
+document.write("Rodando exercício 3!");
+</script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+
+</body>
+</html>
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_3')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_3')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_3" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_3"></pre>
+    </div>
+    <div id="executionResult_codeInput_3" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_3"></div>
+    </div>
+</div>
+<div class="code-container">
+  <div class="description">
+    <p>ATIVIDADE 4: Preencha uma matriz 2x3 com seus próprios valores!
+
+      Clique em "Enviar" e digite os 6 valores para preencher a matriz (2 linhas e 3 colunas), um por um. O programa irá armazenar os valores e mostrar a matriz completa na página e no console.</p>
+</div>
+    <textarea id="codeInput_4" placeholder="Digite seu código HTML e JavaScript aqui...">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz 2x3 - Entrada de Dados</title>
+    <style>
+        /*configurações gerais*/
+        section {
+            margin-top: 0px auto;
+        }
+
+        /*Configuração da página*/
+        .cadinteiro {
+            width: 300px;
+            margin: 0px auto;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cadinteiro input {
+            margin: 5px auto;
+            width: 100%;
+            padding: 5px 0;
+        }
+
+        .cadinteiro button {
+            width: 30%;
+            margin: 0 10%;
+            background-color: #b1ccf5;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            float: left;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 50px;
+        }
+        
+        #resultado {
+            margin: 20px auto;
+            text-align: center;
+            font-family: monospace;
+            font-size: 18px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Exemplo - Uso Matriz (2 X 3)</h2>
+        <font face="arial">
+            <form name="frmnumint" action="#" method="get" onsubmit="return validaproc()">
+                <fieldset class="cadinteiro">
+                    <legend>Entrada de dados</legend>
+                    <br>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+        </font>
+        
+        <div id="resultado"></div>
+    </section>
+
+    <script>
+        function validaproc() {
+            // Limpar resultado anterior
+            document.getElementById('resultado').innerHTML = "";
+            
+            // Criar uma matriz 2x3
+            let matriz = [];
+            let linha = 2;
+            let coluna = 3;
+
+            // Preencher a matriz com valores do usuário
+            for (let i = 0; i < linha; i++) {
+                matriz[i] = []; // Criar a linha i
+                for (let j = 0; j < coluna; j++) {
+                    matriz[i][j] = parseInt(prompt("Digite o valor da linha " + i + " e coluna " + j));
+                    console.log("Valor : " + matriz[i][j]);
+                }
+            }
+
+            // Exibir a matriz no console
+            console.log("Matriz 2x3:");
+            console.table(matriz);
+            
+            // Exibir a matriz na página
+            let resultadoDiv = document.createElement('div');
+            resultadoDiv.innerHTML = "<h3>Matriz 2x3:</h3>";
+            
+            for (let i = 0; i < linha; i++) {
+                let linhaDiv = document.createElement('div');
+                for (let j = 0; j < coluna; j++) {
+                    linhaDiv.innerHTML += matriz[i][j] + "&nbsp;&nbsp;&nbsp;";
+                }
+                resultadoDiv.appendChild(linhaDiv);
+            }
+            
+            document.getElementById('resultado').appendChild(resultadoDiv);
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
+<script>
+document.write("Rodando exercício 4!");
+</script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+
+</body>
+</html>
+    </textarea>
+    <div class="button-group">
+        <button class="view-btn" onclick="viewCode('codeInput_4')">Ampliar Código</button>
+        <button class="run-btn" onclick="runCode('codeInput_4')">Executar Código</button>
+    </div>
+    <div id="codeDisplay_codeInput_4" class="code-display" style="display:none;">
+        <h3>Seu Código:</h3>
+        <pre id="codeContent_codeInput_4"></pre>
+    </div>
+    <div id="executionResult_codeInput_4" class="execution-result" style="display:none;">
+        <h3>Resultado da Execução:</h3>
+        <div id="resultContent_codeInput_4"></div>
+    </div>
+</div>
+    </div>
+
+    <script>
+        function viewCode(id) {
+            const code = document.getElementById(id).value;
+            document.getElementById("codeContent_" + id).textContent = code;
+            document.getElementById("codeDisplay_" + id).style.display = 'block';
+            document.getElementById("executionResult_" + id).style.display = 'none';
+        }
+
+        function runCode(id) {
+            const code = document.getElementById(id).value;
+            document.getElementById("codeDisplay_" + id).style.display = 'none';
+            document.getElementById("executionResult_" + id).style.display = 'block';
+            const resultContent = document.getElementById("resultContent_" + id);
+            resultContent.innerHTML = '';
+            try {
+                const newWindow = window.open('', '_blank', 'width=800,height=600');
+                newWindow.document.open();
+                newWindow.document.write(code);
+                newWindow.document.close();
+                resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;">
+                        <strong>Código executado com sucesso!</strong></div>
+                        <p>O resultado foi aberto em uma nova janela.</p>`;
+            } catch (error) {
+                resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;">
+                        <strong>Erro ao executar o código:</strong></div>
+                        <pre style="color: #e74c3c;">${error.message}</pre>`;
+            }
+        }
+    </script>
+
+<!-- buttons-auto-script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pageName = (document.querySelector('.page-title')?.textContent || 'page').replace(/\s+/g, '_').toLowerCase();
+  const textareas = Array.from(document.querySelectorAll('textarea'));
+  textareas.forEach((ta, idx) => {
+    if (!ta.id) ta.id = `codeInput_${pageName}_${idx+1}`;
+    const id = ta.id;
+    // garantir grupo de botões
+    let btnGroup = ta.nextElementSibling;
+    if (!btnGroup || !btnGroup.classList.contains('button-group')) {
+      btnGroup = document.createElement('div');
+      btnGroup.className = 'button-group';
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'view-btn';
+      viewBtn.textContent = 'Ampliar Código';
+      const runBtn = document.createElement('button');
+      runBtn.type = 'button';
+      runBtn.className = 'run-btn';
+      runBtn.textContent = 'Executar Código';
+      btnGroup.appendChild(viewBtn);
+      btnGroup.appendChild(runBtn);
+      ta.insertAdjacentElement('afterend', btnGroup);
+    } else {
+      // garantir botões dentro do grupo
+      let viewBtn = btnGroup.querySelector('.view-btn');
+      let runBtn = btnGroup.querySelector('.run-btn');
+      if (!viewBtn) {
+        viewBtn = document.createElement('button'); viewBtn.type='button'; viewBtn.className='view-btn'; viewBtn.textContent='Ampliar Código'; btnGroup.appendChild(viewBtn);
+      }
+      if (!runBtn) {
+        runBtn = document.createElement('button'); runBtn.type='button'; runBtn.className='run-btn'; runBtn.textContent='Executar Código'; btnGroup.appendChild(runBtn);
+      }
+    }
+    // garantir áreas de exibição e resultado
+    let codeDisplay = document.getElementById(`codeDisplay_${id}`);
+    if (!codeDisplay) {
+      codeDisplay = document.createElement('div');
+      codeDisplay.id = `codeDisplay_${id}`;
+      codeDisplay.className = 'code-display';
+      codeDisplay.style.display = 'none';
+      codeDisplay.innerHTML = `<h3>Seu Código:</h3><pre id="codeContent_${id}"></pre>`;
+      btnGroup.insertAdjacentElement('afterend', codeDisplay);
+    }
+    let executionResult = document.getElementById(`executionResult_${id}`);
+    if (!executionResult) {
+      executionResult = document.createElement('div');
+      executionResult.id = `executionResult_${id}`;
+      executionResult.className = 'execution-result';
+      executionResult.style.display = 'none';
+      executionResult.innerHTML = `<h3>Resultado da Execução:</h3><div id="resultContent_${id}"></div>`;
+      codeDisplay.insertAdjacentElement('afterend', executionResult);
+    }
+    // ligar eventos (sempre reatribui para evitar duplicar listeners)
+    const viewBtn = btnGroup.querySelector('.view-btn');
+    const runBtn = btnGroup.querySelector('.run-btn');
+    viewBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeContent_${id}`).textContent = code;
+      document.getElementById(`codeDisplay_${id}`).style.display='block';
+      document.getElementById(`executionResult_${id}`).style.display='none';
+    };
+    runBtn.onclick = () => {
+      const code = ta.value;
+      document.getElementById(`codeDisplay_${id}`).style.display='none';
+      document.getElementById(`executionResult_${id}`).style.display='block';
+      const resultContent = document.getElementById(`resultContent_${id}`);
+      resultContent.innerHTML = '';
+      try {
+        const newWindow = window.open('', '_blank', 'width=800,height=600');
+        newWindow.document.open();
+        newWindow.document.write(code);
+        newWindow.document.close();
+        resultContent.innerHTML = `<div style="color: #27ae60; margin-bottom: 15px;"><strong>Código executado com sucesso!</strong></div><p>O resultado foi aberto em uma nova janela.</p>`;
+      } catch (error) {
+        resultContent.innerHTML = `<div style="color: #e74c3c; margin-bottom: 15px;"><strong>Erro ao executar o código:</strong></div><pre style="color: #e74c3c;">${error.message}</pre>`;
+      }
+    };
+  });
+});
+</script>
+<!-- end buttons-auto-script -->
+<a href="../index.html" class="botao-voltar">⬅ Voltar para o Início</a>
+
+</body>
+</html>
